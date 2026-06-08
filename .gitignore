@@ -3,9 +3,12 @@
 build/
 app/build/
 
-# Android Studio
+# Android Studio / IntelliJ
 .idea/
 *.iml
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
 
 # Local machine config
 local.properties
@@ -21,11 +24,15 @@ local.properties
 # APKs and bundles
 *.apk
 *.aab
+output-metadata.json
 
 # Logs
 *.log
 
-# Firebase config (for public repos)
+# Android Profiling
+*.hprof
+
+# Firebase config
 google-services.json
 
 # Mac
@@ -34,5 +41,5 @@ google-services.json
 # VS Code
 .vscode/
 
-# Firebase (if repo is public)
-google-services.json
+# Android Studio captures
+captures/
