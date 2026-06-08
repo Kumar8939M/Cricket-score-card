@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CricketScorer" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Primary brand color (indigo matching logo) -->
+        <item name="colorPrimary">@color/indigo_600</item>
+        <item name="colorPrimaryVariant">@color/indigo_700</item>
+        <item name="colorSecondary">@color/orange_500</item>
+        <item name="colorSecondaryVariant">@color/orange_600</item>
+        <item name="colorError">@color/red_500</item>
+        <item name="android:colorBackground">@color/indigo_50</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnBackground">@color/gray_900</item>
+        <item name="colorOnSurface">@color/gray_900</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+
+        <!-- Status bar (indigo like logo header) -->
+        <item name="android:statusBarColor">@color/indigo_700</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Splash screen theme (deep indigo gradient) -->
+    <style name="Theme.CricketScorer.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Use the splash drawable as the window background to avoid a white flash on cold start -->
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+        <item name="android:statusBarColor">@color/indigo_800</item>
+        <item name="android:navigationBarColor">@color/indigo_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Login theme (deep indigo gradient background) -->
+    <style name="Theme.CricketScorer.Login" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/indigo_900</item>
+        <item name="android:navigationBarColor">@color/indigo_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/indigo_600</item>
+        <item name="colorSecondary">@color/orange_500</item>
+    </style>
+</resources>

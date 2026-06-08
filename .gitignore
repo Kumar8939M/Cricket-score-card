@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Android Studio
+.idea/
+*.iml
+
+# Local machine config
+local.properties
+
+# Signing keys
+*.jks
+*.keystore
+
+# Generated files
+.cxx/
+.externalNativeBuild/
+
+# APKs and bundles
+*.apk
+*.aab
+
+# Logs
+*.log
+
+# Firebase config (for public repos)
+google-services.json
+
+# Mac
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Firebase (if repo is public)
+google-services.json
