@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="text_size_title">28sp</dimen>
+    <dimen name="text_size_large">24sp</dimen>
+    <dimen name="text_size_medium">16sp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_tiny">10sp</dimen>
+
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="margin_medium">12dp</dimen>
+    <dimen name="margin_large">16dp</dimen>
+    <dimen name="margin_extra_large">20dp</dimen>
+    <dimen name="margin_xxl">24dp</dimen>
+
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="corner_radius">12dp</dimen>
+    <dimen name="corner_radius_small">8dp</dimen>
+    <dimen name="corner_radius_large">16dp</dimen>
+
+    <dimen name="player_avatar_size">48dp</dimen>
+    <dimen name="flag_icon_size">16dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+
+    <dimen name="jersey_number_size">180sp</dimen>
+</resources>

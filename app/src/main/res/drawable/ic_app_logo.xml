@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Outer soft ring (light lavender) -->
+    <path
+        android:fillColor="#C5CAE9"
+        android:pathData="M48,1 A47,47 0 1,1 47.99,95 A47,47 0 1,1 48,1 Z" />
+
+    <!-- Main circle (deep indigo base) -->
+    <path
+        android:fillColor="#3730A3"
+        android:pathData="M48,5 A43,43 0 1,1 47.99,91 A43,43 0 1,1 48,5 Z" />
+
+    <!-- Inner highlight ring (medium indigo) -->
+    <path
+        android:fillColor="#4338CA"
+        android:pathData="M48,9 A39,39 0 1,1 47.99,87 A39,39 0 1,1 48,9 Z" />
+
+    <!-- Center fill (brighter indigo) -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M48,13 A35,35 0 1,1 47.99,83 A35,35 0 1,1 48,13 Z" />
+
+    <!-- Bat handle (dark brown) -->
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M19,72 L23,68 L27,72 L23,76 Z" />
+
+    <!-- Bat blade (orange) -->
+    <path
+        android:fillColor="#E65100"
+        android:pathData="M23,68 L27,64 L45,46 L41,42 Z" />
+
+    <!-- Bat blade edge highlight -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M25,66 L27,64 L45,46 L43,44 Z" />
+
+    <!-- Left stump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,32 L41.5,32 L41.5,66 L38,66 Z" />
+
+    <!-- Center stump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45.5,32 L49,32 L49,66 L45.5,66 Z" />
+
+    <!-- Right stump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M53,32 L56.5,32 L56.5,66 L53,66 Z" />
+
+    <!-- Left bail -->
+    <path
+        android:fillColor="#EEEEEE"
+        android:pathData="M37,29 L50,29 L50,32.5 L37,32.5 Z" />
+
+    <!-- Right bail -->
+    <path
+        android:fillColor="#EEEEEE"
+        android:pathData="M44.5,29 L57.5,29 L57.5,32.5 L44.5,32.5 Z" />
+
+    <!-- Cricket ball (red) -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M67,16 A9,9 0 1,1 66.99,34 A9,9 0 1,1 67,16 Z" />
+
+    <!-- Ball highlight spot -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M64,19 A5,5 0 1,1 63.99,29 A5,5 0 1,1 64,19 Z" />
+
+    <!-- Ball seam -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M60,23 Q67,19 73,29" />
+
+    <!-- SCORE badge (white rounded pill) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,68 L61,68 Q65,68 65,72 L65,76 Q65,80 61,80 L33,80 Q29,80 29,76 L29,72 Q29,68 33,68 Z" />
+
+    <!-- SCORE badge indigo accent bar -->
+    <path
+        android:fillColor="#3730A3"
+        android:pathData="M35,72 L59,72 L59,76 L35,76 Z" />
+
+</vector>
+

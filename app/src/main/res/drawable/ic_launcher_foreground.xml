@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bat handle (dark brown) -->
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M30,80 L34,76 L38,80 L34,84 Z" />
+
+    <!-- Bat blade (orange) -->
+    <path
+        android:fillColor="#E65100"
+        android:pathData="M34,76 L38,72 L56,54 L52,50 Z" />
+
+    <!-- Bat blade highlight -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M36,74 L38,72 L56,54 L54,52 Z" />
+
+    <!-- Left stump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,36 L52,36 L52,72 L48,72 Z" />
+
+    <!-- Center stump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,36 L60,36 L60,72 L56,72 Z" />
+
+    <!-- Right stump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,36 L68,36 L68,72 L64,72 Z" />
+
+    <!-- Left bail -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M47,33 L61,33 L61,37 L47,37 Z" />
+
+    <!-- Right bail -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M55,33 L69,33 L69,37 L55,37 Z" />
+
+    <!-- Cricket ball (red) -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M76,26 A8,8 0 1,1 75.99,42 A8,8 0 1,1 76,26 Z" />
+
+    <!-- Ball seam -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M71,32 Q76,28 82,37" />
+</vector>

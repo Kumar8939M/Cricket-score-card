@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Indigo/Purple Theme (matching logo) -->
+    <color name="indigo_900">#FF1E1B4B</color>
+    <color name="indigo_800">#FF312E81</color>
+    <color name="indigo_700">#FF3730A3</color>
+    <color name="indigo_600">#FF4338CA</color>
+    <color name="indigo_500">#FF4F46E5</color>
+    <color name="indigo_400">#FF6366F1</color>
+    <color name="indigo_300">#FFA5B4FC</color>
+    <color name="indigo_200">#FFC7D2FE</color>
+    <color name="indigo_100">#FFE0E7FF</color>
+    <color name="indigo_50">#FFEEF2FF</color>
+
+    <!-- Legacy Green (kept for backward compat but remapped to indigo) -->
+    <color name="green_900">#FF1E1B4B</color>
+    <color name="green_800">#FF312E81</color>
+    <color name="green_700">#FF3730A3</color>
+    <color name="green_600">#FF4338CA</color>
+    <color name="green_500">#FF4F46E5</color>
+    <color name="green_400">#FF6366F1</color>
+    <color name="green_300">#FFA5B4FC</color>
+    <color name="green_200">#FFC7D2FE</color>
+    <color name="green_100">#FFE0E7FF</color>
+    <color name="green_50">#FFEEF2FF</color>
+
+    <!-- Orange Accent (from web: orange-500/600) -->
+    <color name="orange_600">#FFE85D04</color>
+    <color name="orange_500">#FFF97316</color>
+    <color name="orange_400">#FFFB923C</color>
+    <color name="orange_200">#FFFED7AA</color>
+    <color name="orange_100">#FFFFEDD5</color>
+
+    <!-- Blue Accent -->
+    <color name="blue_700">#FF1D4ED8</color>
+    <color name="blue_600">#FF2563EB</color>
+    <color name="blue_500">#FF3B82F6</color>
+    <color name="blue_100">#FFDBEAFE</color>
+    <color name="blue_50">#FFEFF6FF</color>
+
+    <!-- Red / Cricket Ball / Destructive -->
+    <color name="red_600">#FFDC2626</color>
+    <color name="red_500">#FFEF4444</color>
+    <color name="red_100">#FFFEE2E2</color>
+    <color name="red_50">#FFFEF2F2</color>
+
+    <!-- Yellow (Trophy / Gold) -->
+    <color name="yellow_400">#FFFACC15</color>
+    <color name="yellow_300">#FFFDE047</color>
+
+    <!-- Neutral / Gray -->
+    <color name="gray_900">#FF111827</color>
+    <color name="gray_800">#FF1F2937</color>
+    <color name="gray_700">#FF374151</color>
+    <color name="gray_600">#FF4B5563</color>
+    <color name="gray_500">#FF6B7280</color>
+    <color name="gray_400">#FF9CA3AF</color>
+    <color name="gray_300">#FFD1D5DB</color>
+    <color name="gray_200">#FFE5E7EB</color>
+    <color name="gray_100">#FFF3F4F6</color>
+    <color name="gray_50">#FFF9FAFB</color>
+
+    <!-- Base Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#FF111827</color>
+    <color name="text_secondary">#FF4B5563</color>
+    <color name="text_hint">#FF9CA3AF</color>
+
+    <!-- Status Colors -->
+    <color name="live_red">#FFEF4444</color>
+    <color name="success_green">#FF16A34A</color>
+    <color name="warning_red">#FFEF4444</color>
+
+    <!-- Semi-transparent -->
+    <color name="white_alpha_10">#1AFFFFFF</color>
+    <color name="white_alpha_20">#33FFFFFF</color>
+    <color name="white_alpha_50">#80FFFFFF</color>
+    <color name="black_alpha_10">#1A000000</color>
+    <color name="overlay_dark">#80000000</color>
+
+    <!-- Backward Compatibility aliases -->
+    <color name="dark_background">#FFEEF2FF</color>
+    <color name="dark_surface">#FFFFFFFF</color>
+    <color name="dark_card">#FFFFFFFF</color>
+    <color name="dark_card_elevated">#FF4338CA</color>
+    <color name="primary_blue">#FF4338CA</color>
+    <color name="dark_blue">#FF3730A3</color>
+    <color name="light_blue">#FFE0E7FF</color>
+    <color name="accent_orange">#FFF97316</color>
+    <color name="rank_up_green">#FF16A34A</color>
+    <color name="rank_down_red">#FFEF4444</color>
+    <color name="border_gray">#FFE5E7EB</color>
+    <color name="dashed_line">#FFD1D5DB</color>
+    <color name="light_gray">#FFF3F4F6</color>
+    <color name="very_light_gray">#FFF9FAFB</color>
+    <color name="gray">#FF6B7280</color>
+    <color name="jersey_number_color">#1A4338CA</color>
+    <color name="ic_launcher_background">#FF4338CA</color>
+
+    <!-- Nav Drawer -->
+    <color name="bg_nav_drawer">#FFFFFFFF</color>
+</resources>

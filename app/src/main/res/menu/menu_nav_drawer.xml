@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@android:drawable/ic_menu_today"
+            android:title="@string/nav_home" />
+        <item
+            android:id="@+id/nav_live"
+            android:icon="@android:drawable/ic_media_play"
+            android:title="@string/nav_live_matches" />
+        <item
+            android:id="@+id/nav_teams"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="@string/nav_teams" />
+        <item
+            android:id="@+id/nav_my_matches"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="@string/nav_my_matches" />
+        <item
+            android:id="@+id/nav_statistics"
+            android:icon="@android:drawable/ic_menu_sort_by_size"
+            android:title="@string/nav_statistics" />
+        <item
+            android:id="@+id/nav_tournaments"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="@string/nav_tournaments" />
+    </group>
+
+    <item android:title="@string/nav_other">
+        <menu>
+            <item
+                android:id="@+id/nav_settings"
+                android:icon="@android:drawable/ic_menu_preferences"
+                android:title="@string/nav_settings" />
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="@string/nav_logout" />
+        </menu>
+    </item>
+</menu>

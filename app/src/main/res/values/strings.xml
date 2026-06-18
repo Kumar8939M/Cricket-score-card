@@ -1,0 +1,176 @@
+<resources>
+    <string name="app_name">CricScore</string>
+    <string name="app_tagline">Track every run, wicket, and moment of the game</string>
+    <string name="login_title">Enter your mobile number to continue</string>
+    <string name="login_sign_in">Sign In</string>
+    <string name="login_send_otp">Send OTP</string>
+    <string name="login_verify_otp">Verify &amp; Sign In</string>
+    <string name="login_verify_title">Verify OTP</string>
+    <string name="login_new_user">New to CricScore?</string>
+    <string name="login_create_account">Create Account</string>
+    <string name="login_terms">By continuing, you agree to our Terms &amp; Privacy Policy</string>
+    <string name="login_resend_otp">Resend OTP</string>
+    <string name="resend_otp_timer">Resend OTP in %ds</string>
+    <string name="login_change_number">Change mobile number</string>
+    <string name="login_edit_number">Edit mobile number</string>
+    <string name="otp_hint">● ● ● ● ● ●</string>
+    <string name="otp_sent_subtitle">Enter the OTP sent to your phone</string>
+    <string name="otp_sent_to">OTP sent to %s</string>
+    <string name="country_code_default">+91</string>
+    <string name="signup_title">Sign Up</string>
+    <string name="signup_subtitle">Create your account</string>
+    <string name="signup_full_name">Full Name</string>
+    <string name="signup_email">Email</string>
+    <string name="signup_password">Password</string>
+    <string name="signup_confirm_password">Confirm Password</string>
+    <string name="signup_already_have_account">Already have an account?</string>
+    <string name="signup_sign_in">Sign in</string>
+    <string name="dashboard_welcome">Welcome back, %s!</string>
+    <string name="dashboard_subtitle">Ready to score some cricket?</string>
+    <string name="dashboard_start_match">Start a New Match</string>
+    <string name="dashboard_start_match_desc">Create a match and start scoring live</string>
+    <string name="dashboard_create_match">Create Match</string>
+    <string name="dashboard_live_matches">Live Matches</string>
+    <string name="dashboard_recent_matches">Recent Matches</string>
+    <string name="dashboard_no_matches">No matches yet</string>
+    <string name="dashboard_first_match">Create your first match</string>
+    <string name="live">LIVE</string>
+    <string name="continue_scoring">Continue Scoring</string>
+    <string name="top_5_players">TOP 5 PLAYERS</string>
+    <string name="cricket_match">Cricket Match</string>
+    <string name="venue">Venue</string>
+    <string name="tests">Test</string>
+    <string name="odis">ODIs</string>
+    <string name="t20s">T20s</string>
+    <string name="pts">pts</string>
+    <string name="matches_label">Matches</string>
+    <string name="hundreds_label">100s</string>
+    <string name="ranking_label">Ranking</string>
+    <string name="name_label">Name</string>
+    <string name="mobile_hint">9876543210</string>
+    <string name="otp_info">We\'ll send a 6-digit OTP to verify your number. Standard SMS rates may apply.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_live_matches">Live Matches</string>
+    <string name="nav_teams">Teams</string>
+    <string name="nav_my_matches">My Matches</string>
+    <string name="nav_statistics">Statistics</string>
+    <string name="nav_tournaments">Tournaments</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_logout">Logout</string>
+    <string name="email_address">Email Address</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign In</string>
+    <string name="email_hint">your@email.com</string>
+    <string name="password_hint">••••••••</string>
+    <string name="shield_icon">🛡️</string>
+    <string name="login_info">Sign in securely to access your cricket scoring dashboard.</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="name_hint">John Doe</string>
+    <string name="email_radio">Email</string>
+    <string name="phone_radio">Phone Number</string>
+    <string name="logo_desc">Logo</string>
+
+    <!-- Create Team Activity -->
+    <string name="create_team_title">Create Team</string>
+    <string name="team_name_label">Team Name</string>
+    <string name="team_name_hint">e.g., Mumbai Indians</string>
+    <string name="short_name_label">Short Name (3 characters)</string>
+    <string name="short_name_hint">e.g., MI</string>
+    <string name="captain_name_label">Captain Name</string>
+    <string name="captain_name_hint">e.g., Rohit Sharma</string>
+    <string name="create_team_button">Create Team</string>
+
+    <!-- Player Detail defaults -->
+    <string name="player_name_default">Player Name</string>
+
+    <!-- Fragment Titles -->
+    <string name="my_matches_title">My Matches</string>
+    <string name="statistics_title">Player Statistics</string>
+    <string name="teams_title">Teams</string>
+    <string name="tournaments_title">Tournaments</string>
+
+    <!-- Empty States -->
+    <string name="no_matches_available">No matches available</string>
+    <string name="no_statistics_available">No statistics available</string>
+    <string name="no_teams_available">No teams available</string>
+    <string name="no_tournaments_available">No tournaments available</string>
+
+    <!-- Filter Tabs -->
+    <string name="filter_all">All</string>
+    <string name="filter_my_matches">My Matches</string>
+
+    <!-- Match Item -->
+    <string name="vs">vs</string>
+
+    <!-- Compact Item Defaults -->
+    <string name="team_a_vs_team_b">Team A vs Team B</string>
+    <string name="date_label">Date</string>
+    <string name="default_score">100/5</string>
+    <string name="score_label">Score</string>
+    <string name="details_label">Details</string>
+    <string name="batsman_label">Batsman</string>
+    <string name="runs_default">Runs: 50</string>
+    <string name="players_count">Players: 11</string>
+
+    <!-- Nav Drawer -->
+    <string name="nav_other">Other</string>
+
+    <!-- Player Detail -->
+    <string name="total_runs_label">Runs</string>
+
+    <!-- Sample Data Placeholders -->
+    <string name="sample_match_title">England tour India</string>
+    <string name="sample_venue">India</string>
+
+    <!-- Create Match Activity -->
+    <string name="create_match_title">Create Match</string>
+    <string name="match_type_label">Match Type</string>
+    <string name="match_type_t20">T20</string>
+    <string name="match_type_odi">ODI</string>
+    <string name="match_type_custom">Custom</string>
+    <string name="custom_overs_label">Number of Overs</string>
+    <string name="custom_overs_hint">e.g., 10</string>
+    <string name="team_1_label">Team 1</string>
+    <string name="team_2_label">Team 2</string>
+    <string name="team1_name_hint">e.g., India</string>
+    <string name="team2_name_hint">e.g., Australia</string>
+    <string name="venue_label">Venue</string>
+    <string name="venue_hint">e.g., Mumbai</string>
+    <string name="ground_name_label">Ground</string>
+    <string name="ground_name_hint">e.g., Wankhede Stadium</string>
+    <string name="toss_winner_label">Toss Winner</string>
+    <string name="batting_first_label">Batting First</string>
+    <string name="start_match_button">Start Match 🏏</string>
+
+    <!-- Scoring Activity -->
+    <string name="this_over">This Over:</string>
+    <string name="crr_label">CRR:</string>
+    <string name="runs_label">Runs</string>
+    <string name="extras_label">Extras</string>
+    <string name="actions_label">Actions</string>
+    <string name="wide">Wide</string>
+    <string name="no_ball">No Ball</string>
+    <string name="bye">Bye</string>
+    <string name="leg_bye">Leg Bye</string>
+    <string name="wicket">🔴 Wicket</string>
+    <string name="end_innings">End Innings</string>
+
+    <!-- Match Detail Activity -->
+    <string name="match_details_title">Match Details</string>
+    <string name="match_info_label">Match Info</string>
+    <string name="toss_label">Toss</string>
+    <string name="scorecard_label">Scorecard</string>
+    <string name="no_scorecard_yet">No scorecard available yet</string>
+    <string name="delete_match">Delete Match</string>
+
+    <!-- Settings Activity -->
+    <string name="profile_section_label">Profile</string>
+    <string name="preferences_label">Preferences</string>
+    <string name="notifications_label">Notifications</string>
+    <string name="sound_effects_label">Sound Effects</string>
+    <string name="vibration_label">Vibration on Score</string>
+    <string name="about_label">About</string>
+    <string name="app_version_text">Version 1.0.0</string>
+</resources>
