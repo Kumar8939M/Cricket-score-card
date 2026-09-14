@@ -17,7 +17,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cricket.scorer.R;
 import com.cricket.scorer.adapters.PlayerAdapter;
+import com.cricket.scorer.database.CricketScorerDatabase;
+import com.cricket.scorer.models.Inning;
+import com.cricket.scorer.models.Match;
 import com.cricket.scorer.models.Player;
+import com.cricket.scorer.models.Team;
 import com.cricket.scorer.viewmodels.PlayerViewModel;
 
 import java.util.ArrayList;
@@ -27,6 +31,12 @@ public class StatisticsFragment extends Fragment implements PlayerAdapter.OnPlay
     private RecyclerView playersRecyclerView;
     private ProgressBar progressBar;
     private TextView emptyView;
+
+    private TextView statTotalMatches;
+    private TextView statTotalRuns;
+    private TextView statTotalWickets;
+    private TextView statTotalTeams;
+
     private PlayerAdapter playerAdapter;
     private PlayerViewModel playerViewModel;
 
@@ -44,6 +54,7 @@ public class StatisticsFragment extends Fragment implements PlayerAdapter.OnPlay
         setupRecyclerView();
         observeViewModel();
 
+        loadAggregateStats();
         playerViewModel.loadAllPlayers();
     }
 
@@ -51,6 +62,11 @@ public class StatisticsFragment extends Fragment implements PlayerAdapter.OnPlay
         playersRecyclerView = view.findViewById(R.id.playersRecyclerView);
         progressBar = view.findViewById(R.id.progressBar);
         emptyView = view.findViewById(R.id.emptyView);
+
+        statTotalMatches = view.findViewById(R.id.statTotalMatches);
+        statTotalRuns = view.findViewById(R.id.statTotalRuns);
+        statTotalWickets = view.findViewById(R.id.statTotalWickets);
+        statTotalTeams = view.findViewById(R.id.statTotalTeams);
     }
 
     private void setupRecyclerView() {
@@ -59,24 +75,54 @@ public class StatisticsFragment extends Fragment implements PlayerAdapter.OnPlay
         playersRecyclerView.setAdapter(playerAdapter);
     }
 
+    private void loadAggregateStats() {
+        new Thread(() -> {
+            try {
+                CricketScorerDatabase db = CricketScorerDatabase.getDatabase(requireContext());
+                List<Match> matches = db.matchDao().getAllMatches();
+                List<Team> teams = db.teamDao().getAllTeams();
+
+                int totalMatches = matches != null ? matches.size() : 0;
+                int totalTeams = teams != null ? teams.size() : 0;
+                int totalRuns = 0;
+                int totalWickets = 0;
+
+                if (matches != null) {
+                    for (Match m : matches) {
+                        List<Inning> innings = db.inningDao().getInningsByMatch(m.id);
+                        if (innings != null) {
+                            for (Inning inn : innings) {
+                                totalRuns += inn.totalRuns;
+                                totalWickets += inn.totalWickets;
+                            }
+                        }
+                    }
+                }
+
+                final int finalMatches = totalMatches;
+                final int finalTeams = totalTeams;
+                final int finalRuns = totalRuns;
+                final int finalWickets = totalWickets;
+
+                if (getActivity() == null) return;
+                requireActivity().runOnUiThread(() -> {
+                    if (statTotalMatches != null) statTotalMatches.setText(String.valueOf(finalMatches));
+                    if (statTotalTeams != null) statTotalTeams.setText(String.valueOf(finalTeams));
+                    if (statTotalRuns != null) statTotalRuns.setText(String.valueOf(finalRuns));
+                    if (statTotalWickets != null) statTotalWickets.setText(String.valueOf(finalWickets));
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).start();
+    }
+
     private void observeViewModel() {
         // Observe players
         playerViewModel.getPlayers().observe(getViewLifecycleOwner(), players -> {
-            if (players != null && !players.isEmpty()) {
-                playerAdapter.setPlayers(players);
-                playersRecyclerView.setVisibility(View.VISIBLE);
-                emptyView.setVisibility(View.GONE);
-                progressBar.setVisibility(View.GONE);
-            } else {
-                // Show sample data as fallback
-                playerAdapter.setPlayers(getSamplePlayers());
-                playersRecyclerView.setVisibility(View.VISIBLE);
-                emptyView.setVisibility(View.GONE);
-                progressBar.setVisibility(View.GONE);
-            }
+            loadPlayerStatsFromDatabase();
         });
 
-        // Observe loading state
         playerViewModel.getIsLoading().observe(getViewLifecycleOwner(), isLoading -> {
             if (isLoading) {
                 progressBar.setVisibility(View.VISIBLE);
@@ -85,56 +131,87 @@ public class StatisticsFragment extends Fragment implements PlayerAdapter.OnPlay
             }
         });
 
-        // Observe errors
         playerViewModel.getErrorMessage().observe(getViewLifecycleOwner(), error -> {
             if (error != null && !error.isEmpty()) {
-                Toast.makeText(getContext(), error, Toast.LENGTH_LONG).show();
                 progressBar.setVisibility(View.GONE);
-                // Show sample data on error
-                playerAdapter.setPlayers(getSamplePlayers());
-                playersRecyclerView.setVisibility(View.VISIBLE);
+                loadPlayerStatsFromDatabase();
             }
         });
     }
 
-    private List<Player> getSamplePlayers() {
-        List<Player> players = new ArrayList<>();
+    private void loadPlayerStatsFromDatabase() {
+        new Thread(() -> {
+            try {
+                CricketScorerDatabase db = CricketScorerDatabase.getDatabase(requireContext());
+                List<com.cricket.scorer.models.BattingScorecard> cards = db.battingScorecardDao().getAllBattingScorecards();
+                java.util.Map<String, int[]> statsMap = new java.util.HashMap<>();
+                java.util.Map<String, java.util.Set<Integer>> matchSet = new java.util.HashMap<>();
 
-        Player p1 = new Player(1, "Virat Kohli", "Batsman", 18, "Right-hand bat");
-        p1.country = "IND"; p1.countryFlag = "\uD83C\uDDEE\uD83C\uDDF3";
-        p1.rankingPoints = 720; p1.rankChange = 2; p1.ranking = 1;
-        p1.totalMatches = 512; p1.totalHundreds = 44; p1.totalRuns = 25000;
-        players.add(p1);
+                if (cards != null) {
+                    for (com.cricket.scorer.models.BattingScorecard c : cards) {
+                        String name = c.playerName != null ? c.playerName.trim() : "Player";
+                        int[] stat = statsMap.computeIfAbsent(name, k -> new int[3]);
+                        stat[0] += c.runs;
+                        stat[1] += c.ballsFaced;
+                        if (c.runs >= 100) stat[2]++;
+                        matchSet.computeIfAbsent(name, k -> new java.util.HashSet<>()).add(c.matchId);
+                    }
+                }
 
-        Player p2 = new Player(2, "Joe Root", "Batsman", 66, "Right-hand bat");
-        p2.country = "ENG"; p2.countryFlag = "\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F";
-        p2.rankingPoints = 708; p2.rankChange = -1; p2.ranking = 2;
-        p2.totalMatches = 480; p2.totalHundreds = 30; p2.totalRuns = 22000;
-        players.add(p2);
+                List<Player> topList = new ArrayList<>();
+                int rank = 1;
+                for (java.util.Map.Entry<String, int[]> entry : statsMap.entrySet()) {
+                    Player p = new Player();
+                    p.playerName = entry.getKey();
+                    p.role = "Batter";
+                    p.totalRuns = entry.getValue()[0];
+                    p.totalHundreds = entry.getValue()[2];
+                    p.totalMatches = matchSet.containsKey(entry.getKey()) ? matchSet.get(entry.getKey()).size() : 1;
+                    p.ranking = rank++;
+                    p.rankingPoints = p.totalRuns;
+                    topList.add(p);
+                }
+                topList.sort((a, b) -> Integer.compare(b.totalRuns, a.totalRuns));
 
-        Player p3 = new Player(1, "KL Rahul", "Batsman", 1, "Right-hand bat");
-        p3.country = "IND"; p3.countryFlag = "\uD83C\uDDEE\uD83C\uDDF3";
-        p3.rankingPoints = 690; p3.rankChange = -2; p3.ranking = 3;
-        p3.totalMatches = 350; p3.totalHundreds = 18; p3.totalRuns = 15000;
-        players.add(p3);
+                if (topList.isEmpty()) {
+                    List<Player> allP = db.playerDao().getAllPlayers();
+                    if (allP != null) {
+                        topList.addAll(allP);
+                    }
+                }
 
-        Player p4 = new Player(2, "Jos Buttler", "Wicket-Keeper", 63, "Right-hand bat");
-        p4.country = "ENG"; p4.countryFlag = "\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F";
-        p4.rankingPoints = 675; p4.rankChange = -1; p4.ranking = 4;
-        p4.totalMatches = 320; p4.totalHundreds = 12; p4.totalRuns = 12000;
-        players.add(p4);
+                if (topList.size() > 5) {
+                    topList = topList.subList(0, 5);
+                }
 
-        Player p5 = new Player(3, "Steve Smith", "Batsman", 49, "Right-hand bat");
-        p5.country = "AUS"; p5.countryFlag = "\uD83C\uDDE6\uD83C\uDDFA";
-        p5.rankingPoints = 660; p5.rankChange = 1; p5.ranking = 5;
-        p5.totalMatches = 450; p5.totalHundreds = 32; p5.totalRuns = 20000;
-        players.add(p5);
-
-        return players;
+                final List<Player> result = topList;
+                if (getActivity() == null) return;
+                requireActivity().runOnUiThread(() -> {
+                    if (progressBar != null) progressBar.setVisibility(View.GONE);
+                    if (result.isEmpty()) {
+                        playersRecyclerView.setVisibility(View.GONE);
+                        emptyView.setVisibility(View.VISIBLE);
+                        emptyView.setText("No player stats recorded yet.\nComplete a match to see player rankings!");
+                    } else {
+                        playerAdapter.setPlayers(result);
+                        playersRecyclerView.setVisibility(View.VISIBLE);
+                        emptyView.setVisibility(View.GONE);
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).start();
     }
 
     @Override
     public void onPlayerClick(Player player) {
-        // Handled by adapter - navigates to PlayerDetailActivity
+        // Handled by adapter
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadAggregateStats();
     }
 }

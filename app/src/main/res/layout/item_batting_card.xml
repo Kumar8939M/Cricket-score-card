@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="4dp">
+
+    <!-- Batsman Info -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/batsmanName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Batsman Name"
+            android:textColor="@color/gray_900"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/dismissalInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="not out"
+            android:textColor="@color/gray_500"
+            android:textSize="11sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- Runs -->
+    <TextView
+        android:id="@+id/runsText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/gray_900"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <!-- Balls -->
+    <TextView
+        android:id="@+id/ballsText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+    <!-- 4s -->
+    <TextView
+        android:id="@+id/foursText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+    <!-- 6s -->
+    <TextView
+        android:id="@+id/sixesText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+    <!-- Strike Rate -->
+    <TextView
+        android:id="@+id/strikeRateText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:text="0.0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+</LinearLayout>

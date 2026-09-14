@@ -1,9 +1,10 @@
 package com.cricket.scorer.ui.activities;
 
 import android.os.Bundle;
-import android.widget.EditText;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,17 +20,21 @@ public class CreateTeamActivity extends AppCompatActivity {
     private EditText shortNameEditText;
     private Button createButton;
     private ImageView backButton;
+    private TextView titleText;
     private TeamViewModel teamViewModel;
+
+    private int teamId = -1;
+    private boolean isEditMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_team);
 
-        initializeViews();
         teamViewModel = new ViewModelProvider(this).get(TeamViewModel.class);
+        initializeViews();
+        checkIntentExtras();
         setupClickListeners();
-        observeViewModel();
     }
 
     private void initializeViews() {
@@ -38,16 +43,36 @@ public class CreateTeamActivity extends AppCompatActivity {
         shortNameEditText = findViewById(R.id.shortNameEditText);
         createButton = findViewById(R.id.createButton);
         backButton = findViewById(R.id.backButton);
+        titleText = findViewById(R.id.createTeamTitle);
+    }
+
+    private void checkIntentExtras() {
+        teamId = getIntent().getIntExtra("team_id", -1);
+        if (teamId > 0) {
+            isEditMode = true;
+            String name = getIntent().getStringExtra("team_name");
+            String captain = getIntent().getStringExtra("captain_name");
+            String shortName = getIntent().getStringExtra("short_name");
+
+            if (name != null) teamNameEditText.setText(name);
+            if (captain != null) captainNameEditText.setText(captain);
+            if (shortName != null) shortNameEditText.setText(shortName);
+
+            createButton.setText("Update Team");
+            if (titleText != null) {
+                titleText.setText("Edit Team");
+            }
+        }
     }
 
     private void setupClickListeners() {
-        createButton.setOnClickListener(v -> createTeam());
+        createButton.setOnClickListener(v -> saveTeam());
         if (backButton != null) {
             backButton.setOnClickListener(v -> finish());
         }
     }
 
-    private void createTeam() {
+    private void saveTeam() {
         String teamName = teamNameEditText.getText().toString().trim();
         String captainName = captainNameEditText.getText().toString().trim();
         String shortName = shortNameEditText.getText().toString().trim();
@@ -57,26 +82,21 @@ public class CreateTeamActivity extends AppCompatActivity {
             return;
         }
 
-        Team team = new Team(teamName, "", captainName, 0);
-        team.shortName = shortName;
-
         createButton.setEnabled(false);
-        teamViewModel.createTeam(team);
-    }
 
-    private void observeViewModel() {
-        teamViewModel.getTeams().observe(this, teams -> {
-            if (teams != null && !teams.isEmpty()) {
-                Toast.makeText(CreateTeamActivity.this, "Team created successfully", Toast.LENGTH_SHORT).show();
-                finish();
-            }
-        });
-
-        teamViewModel.getErrorMessage().observe(this, errorMsg -> {
-            if (errorMsg != null && !errorMsg.isEmpty()) {
-                Toast.makeText(CreateTeamActivity.this, errorMsg, Toast.LENGTH_SHORT).show();
-                createButton.setEnabled(true);
-            }
-        });
+        if (isEditMode) {
+            Team team = new Team(teamName, "", captainName, 0);
+            team.id = teamId;
+            team.shortName = shortName;
+            teamViewModel.updateTeam(team);
+            Toast.makeText(this, "Team updated successfully", Toast.LENGTH_SHORT).show();
+            finish();
+        } else {
+            Team team = new Team(teamName, "", captainName, 0);
+            team.shortName = shortName;
+            teamViewModel.createTeam(team);
+            Toast.makeText(this, "Team created successfully", Toast.LENGTH_SHORT).show();
+            finish();
+        }
     }
 }

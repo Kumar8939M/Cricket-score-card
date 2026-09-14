@@ -111,14 +111,33 @@
         </LinearLayout>
 
         <!-- Team 1 -->
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/team_1_label"
-            android:textColor="@color/gray_700"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/team_1_label"
+                android:textColor="@color/gray_700"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnSelectTeam1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose Saved Team"
+                android:textColor="@color/indigo_600"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:padding="4dp"
+                android:background="?attr/selectableItemBackground" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/team1NameEditText"
@@ -132,14 +151,33 @@
             android:layout_marginBottom="16dp" />
 
         <!-- Team 2 -->
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/team_2_label"
-            android:textColor="@color/gray_700"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/team_2_label"
+                android:textColor="@color/gray_700"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnSelectTeam2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose Saved Team"
+                android:textColor="@color/indigo_600"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:padding="4dp"
+                android:background="?attr/selectableItemBackground" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/team2NameEditText"

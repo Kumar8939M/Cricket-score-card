@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +13,7 @@ import androidx.appcompat.widget.SwitchCompat;
 
 import com.cricket.scorer.R;
 import com.cricket.scorer.utils.SessionManager;
+import com.cricket.scorer.viewmodels.AuthViewModel;
 
 public class SettingsActivity extends AppCompatActivity {
     private SessionManager sessionManager;
@@ -38,21 +40,26 @@ public class SettingsActivity extends AppCompatActivity {
         if (name != null && !name.isEmpty()) userName.setText(name);
         if (email != null && !email.isEmpty()) userEmail.setText(email);
 
-        // Switches (preferences stored in SharedPreferences in a real app)
+        // Switches
         SwitchCompat notificationsSwitch = findViewById(R.id.notificationsSwitch);
         SwitchCompat soundSwitch = findViewById(R.id.soundSwitch);
         SwitchCompat vibrationSwitch = findViewById(R.id.vibrationSwitch);
 
+        notificationsSwitch.setChecked(sessionManager.isNotificationsEnabled());
+        soundSwitch.setChecked(sessionManager.isSoundEnabled());
+        vibrationSwitch.setChecked(sessionManager.isVibrationEnabled());
+
         notificationsSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // TODO: Save notification preference
+            sessionManager.setNotificationsEnabled(isChecked);
+            Toast.makeText(this, isChecked ? "Notifications enabled" : "Notifications disabled", Toast.LENGTH_SHORT).show();
         });
 
         soundSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // TODO: Save sound preference
+            sessionManager.setSoundEnabled(isChecked);
         });
 
         vibrationSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // TODO: Save vibration preference
+            sessionManager.setVibrationEnabled(isChecked);
         });
 
         // Logout
@@ -62,6 +69,7 @@ public class SettingsActivity extends AppCompatActivity {
                     .setTitle("Logout")
                     .setMessage("Are you sure you want to logout?")
                     .setPositiveButton("Logout", (dialog, which) -> {
+                        AuthViewModel.signOut();
                         sessionManager.logout();
                         Intent loginIntent = new Intent(SettingsActivity.this, LoginActivity.class);
                         loginIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -73,4 +81,3 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 }
-

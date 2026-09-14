@@ -32,4 +32,7 @@ public interface InningDao {
 
     @Query("SELECT * FROM innings WHERE isCompleted = 0")
     List<Inning> getOngoingInnings();
+
+    @Query("DELETE FROM innings WHERE matchId = :matchId")
+    void deleteInningsByMatch(int matchId);
 }

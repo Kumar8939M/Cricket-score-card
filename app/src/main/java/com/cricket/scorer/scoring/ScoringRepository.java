@@ -6,11 +6,18 @@ import com.cricket.scorer.database.BallDao;
 import com.cricket.scorer.database.CricketScorerDatabase;
 import com.cricket.scorer.database.InningDao;
 import com.cricket.scorer.database.MatchDao;
+import com.cricket.scorer.database.BattingScorecardDao;
+import com.cricket.scorer.database.BowlingScorecardDao;
 import com.cricket.scorer.models.Ball;
+import com.cricket.scorer.models.BattingScorecard;
+import com.cricket.scorer.models.BowlingScorecard;
 import com.cricket.scorer.models.Inning;
 import com.cricket.scorer.models.Match;
 import com.cricket.scorer.network.FirestoreSyncManager;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -25,6 +32,8 @@ public class ScoringRepository {
     private final MatchDao matchDao;
     private final InningDao inningDao;
     private final BallDao ballDao;
+    private final BattingScorecardDao battingScorecardDao;
+    private final BowlingScorecardDao bowlingScorecardDao;
     private final FirestoreSyncManager firestoreSync;
     private final ExecutorService executor = Executors.newFixedThreadPool(3);
 
@@ -36,6 +45,8 @@ public class ScoringRepository {
         this.matchDao = database.matchDao();
         this.inningDao = database.inningDao();
         this.ballDao = database.ballDao();
+        this.battingScorecardDao = database.battingScorecardDao();
+        this.bowlingScorecardDao = database.bowlingScorecardDao();
         this.firestoreSync = FirestoreSyncManager.getInstance();
     }
 
@@ -119,6 +130,10 @@ public class ScoringRepository {
                         }
                         inningDao.updateInning(inning);
                         firestoreSync.syncInningToCloud(inning);
+
+                        if (isCompleted) {
+                            generateAndSaveScorecardsInternal(currentInningId, inning.matchId);
+                        }
                     }
                 }
             } catch (Exception e) {
@@ -248,6 +263,81 @@ public class ScoringRepository {
             e.printStackTrace();
         }
         return 0;
+    }
+
+    public void generateAndSaveScorecards(int inningId, int matchId) {
+        executor.execute(() -> generateAndSaveScorecardsInternal(inningId, matchId));
+    }
+
+    private void generateAndSaveScorecardsInternal(int inningId, int matchId) {
+        try {
+            List<Ball> balls = ballDao.getBallsByInning(inningId);
+            if (balls == null || balls.isEmpty()) return;
+
+            Map<String, BattingScorecard> batsmanMap = new LinkedHashMap<>();
+            Map<String, BowlingScorecard> bowlerMap = new LinkedHashMap<>();
+
+            for (Ball ball : balls) {
+                // Batsman processing
+                String bName = ball.batsmanName != null && !ball.batsmanName.isEmpty() ? ball.batsmanName : "Batsman";
+                BattingScorecard bCard = batsmanMap.computeIfAbsent(bName, k -> new BattingScorecard(inningId, matchId, 0, bName));
+
+                if ("Normal".equals(ball.ballType)) {
+                    bCard.runs += ball.runs;
+                    bCard.ballsFaced++;
+                    if (ball.runs == 4) bCard.fours++;
+                    else if (ball.runs == 6) bCard.sixes++;
+                } else if ("Bye".equals(ball.ballType) || "Leg Bye".equals(ball.ballType)) {
+                    bCard.ballsFaced++;
+                }
+
+                if (ball.isWicket && bName.equals(ball.batsmanName)) {
+                    bCard.isOut = true;
+                    bCard.outType = ball.wicketType != null ? ball.wicketType : "Wicket";
+                    bCard.bowledBy = ball.bowlerName;
+                }
+
+                // Bowler processing
+                String bwName = ball.bowlerName != null && !ball.bowlerName.isEmpty() ? ball.bowlerName : "Bowler";
+                BowlingScorecard bwCard = bowlerMap.computeIfAbsent(bwName, k -> new BowlingScorecard(inningId, matchId, 0, bwName));
+
+                boolean isLegal = !"Wide".equals(ball.ballType) && !"No Ball".equals(ball.ballType);
+                if (isLegal) {
+                    bwCard.balls++;
+                }
+                if ("Normal".equals(ball.ballType) || "Wide".equals(ball.ballType) || "No Ball".equals(ball.ballType)) {
+                    bwCard.runsConceded += ball.runs;
+                }
+                if (ball.isWicket && !"Run Out".equalsIgnoreCase(ball.wicketType)) {
+                    bwCard.wickets++;
+                }
+                if ("Wide".equals(ball.ballType)) {
+                    bwCard.wides++;
+                }
+                if ("No Ball".equals(ball.ballType)) {
+                    bwCard.noBalls++;
+                }
+            }
+
+            battingScorecardDao.deleteByInning(inningId);
+            for (BattingScorecard card : batsmanMap.values()) {
+                if (card.ballsFaced > 0) {
+                    card.strikeRate = (card.runs * 100.0) / card.ballsFaced;
+                }
+                battingScorecardDao.insertBattingScorecard(card);
+            }
+
+            bowlingScorecardDao.deleteByInning(inningId);
+            for (BowlingScorecard card : bowlerMap.values()) {
+                card.overs = card.balls / 6;
+                if (card.balls > 0) {
+                    card.economy = (card.runsConceded * 6.0) / card.balls;
+                }
+                bowlingScorecardDao.insertBowlingScorecard(card);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void shutdown() {

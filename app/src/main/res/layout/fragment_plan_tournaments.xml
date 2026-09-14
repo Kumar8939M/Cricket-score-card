@@ -7,188 +7,237 @@
     android:background="@drawable/bg_gradient_green_light">
 
     <!-- Header -->
-    <TextView
-        android:id="@+id/tournamentTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Tournament Details"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/gray_900"
-        android:padding="16dp"
-        android:gravity="center" />
-
-    <!-- Scrollable Content -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_white_rounded_card"
-            android:padding="16dp">
-
-            <!-- Team 1 -->
-            <TextView
-                android:id="@+id/team1Name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Team 1: "
-                android:textSize="16sp"
-                android:textColor="@color/gray_800"
-                android:padding="8dp" />
-
-            <!-- Team 2 -->
-            <TextView
-                android:id="@+id/team2Name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Team 2: "
-                android:textSize="16sp"
-                android:textColor="@color/gray_800"
-                android:padding="8dp" />
-
-            <!-- Divider -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/gray_300"
-                android:layout_marginVertical="12dp" />
-
-            <!-- Match Type -->
-            <TextView
-                android:id="@+id/matchType"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Match Type: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Date -->
-            <TextView
-                android:id="@+id/matchDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Date: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Venue -->
-            <TextView
-                android:id="@+id/venue"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Venue: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Ground -->
-            <TextView
-                android:id="@+id/ground"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Ground: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Divider -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/gray_300"
-                android:layout_marginVertical="12dp" />
-
-            <!-- Toss Winner -->
-            <TextView
-                android:id="@+id/tossWinner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Toss Winner: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Batting First -->
-            <TextView
-                android:id="@+id/battingFirst"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Batting First: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Total Overs -->
-            <TextView
-                android:id="@+id/totalOvers"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Total Overs: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Status -->
-            <TextView
-                android:id="@+id/status"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Status: "
-                android:textSize="14sp"
-                android:textColor="@color/gray_700"
-                android:padding="8dp" />
-
-            <!-- Match ID -->
-            <TextView
-                android:id="@+id/matchId"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Tournament ID: "
-                android:textSize="12sp"
-                android:textColor="@color/gray_600"
-                android:padding="8dp" />
-
-        </LinearLayout>
-
-    </ScrollView>
-
-    <!-- Action Buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center"
-        android:spacing="12dp">
+        android:gravity="center_vertical"
+        android:padding="16dp">
 
-        <Button
-            android:id="@+id/editButton"
+        <TextView
+            android:id="@+id/tournamentTitle"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Edit"
-            android:textColor="@color/white"
-            android:background="@drawable/bg_button_green"
-            android:layout_marginEnd="8dp" />
+            android:text="Tournament Details"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/gray_900" />
 
-        <Button
-            android:id="@+id/deleteButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="Delete"
-            android:textColor="@color/white"
-            android:background="@drawable/bg_button_orange"
-            android:layout_marginStart="8dp" />
-
+        <TextView
+            android:id="@+id/tournamentStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_gray"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="Upcoming"
+            android:textColor="@color/indigo_600"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Tournament Overview Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_white_rounded_card"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tournament Overview"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/gray_900"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tournamentFormatText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Format: League"
+                    android:textColor="@color/gray_700"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tournamentTeamsCountText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total Teams: 8"
+                    android:textColor="@color/gray_700"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tournamentDescriptionText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Description: -"
+                    android:textColor="@color/gray_600"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tournamentCreatedDateText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Created: -"
+                    android:textColor="@color/gray_500"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Points Table / Standings Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_white_rounded_card"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Points Table"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/gray_900" />
+
+                    <Button
+                        android:id="@+id/btnAddTeamToTournament"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="+ Add Team"
+                        android:textSize="12sp"
+                        android:textColor="@color/indigo_600"
+                        android:padding="0dp" />
+                </LinearLayout>
+
+                <!-- Points Table Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@color/gray_100"
+                    android:paddingVertical="6dp"
+                    android:paddingHorizontal="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="3"
+                        android:text="Team"
+                        android:textColor="@color/gray_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="P"
+                        android:textColor="@color/gray_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="W"
+                        android:textColor="@color/gray_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="L"
+                        android:textColor="@color/gray_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Pts"
+                        android:textColor="@color/gray_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.2"
+                        android:text="NRR"
+                        android:textColor="@color/gray_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/standingsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                <TextView
+                    android:id="@+id/emptyStandingsText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No teams registered in this tournament yet. Tap '+ Add Team' to add teams."
+                    android:textColor="@color/gray_500"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:padding="16dp" />
+            </LinearLayout>
+
+            <!-- Delete Button -->
+            <Button
+                android:id="@+id/deleteButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Delete Tournament"
+                android:textColor="@color/red_600"
+                android:textAllCaps="false"
+                android:layout_marginBottom="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

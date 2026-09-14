@@ -121,15 +121,104 @@ public class TeamsFragment extends Fragment implements TeamAdapter.OnTeamClickLi
 
     @Override
     public void onTeamClick(Team team) {
-        // Show team info dialog
+        showTeamRosterDialog(team);
+    }
+
+    private void showTeamRosterDialog(Team team) {
+        new Thread(() -> {
+            com.cricket.scorer.database.CricketScorerDatabase db =
+                    com.cricket.scorer.database.CricketScorerDatabase.getDatabase(requireContext());
+            java.util.List<com.cricket.scorer.models.Player> players = db.playerDao().getPlayersByTeam(team.id);
+
+            if (getActivity() == null) return;
+            requireActivity().runOnUiThread(() -> {
+                StringBuilder msg = new StringBuilder();
+                msg.append("Captain: ").append(team.captainName != null ? team.captainName : "-")
+                   .append("\nMatches: ").append(team.totalMatches)
+                   .append(" | Wins: ").append(team.wins)
+                   .append(" | Losses: ").append(team.losses)
+                   .append("\n\n--- SQUAD PLAYERS (").append(players.size()).append(") ---\n");
+
+                if (players.isEmpty()) {
+                    msg.append("No players added to this squad yet.");
+                } else {
+                    for (com.cricket.scorer.models.Player p : players) {
+                        msg.append("• ").append(p.playerName)
+                           .append(" (").append(p.role != null ? p.role : "Player");
+                        if (p.jerseyNumber > 0) msg.append(", #").append(p.jerseyNumber);
+                        msg.append(")\n");
+                    }
+                }
+
+                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setTitle(team.teamName)
+                        .setMessage(msg.toString())
+                        .setPositiveButton("+ Add Player", (d, w) -> showAddPlayerDialog(team))
+                        .setNegativeButton("Close", null)
+                        .show();
+            });
+        }).start();
+    }
+
+    private void showAddPlayerDialog(Team team) {
+        android.widget.LinearLayout layout = new android.widget.LinearLayout(requireContext());
+        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+        layout.setPadding(48, 24, 48, 16);
+
+        android.widget.EditText nameInput = new android.widget.EditText(requireContext());
+        nameInput.setHint("Player Name");
+        layout.addView(nameInput);
+
+        android.widget.Spinner roleSpinner = new android.widget.Spinner(requireContext());
+        String[] roles = {"Batsman", "Bowler", "All-Rounder", "Wicket-Keeper"};
+        android.widget.ArrayAdapter<String> roleAdapter = new android.widget.ArrayAdapter<>(
+                requireContext(), android.R.layout.simple_spinner_dropdown_item, roles);
+        roleSpinner.setAdapter(roleAdapter);
+        layout.addView(roleSpinner);
+
+        android.widget.EditText jerseyInput = new android.widget.EditText(requireContext());
+        jerseyInput.setHint("Jersey Number (e.g. 18)");
+        jerseyInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        layout.addView(jerseyInput);
+
+        android.widget.Spinner styleSpinner = new android.widget.Spinner(requireContext());
+        String[] styles = {"Right-hand bat", "Left-hand bat"};
+        android.widget.ArrayAdapter<String> styleAdapter = new android.widget.ArrayAdapter<>(
+                requireContext(), android.R.layout.simple_spinner_dropdown_item, styles);
+        styleSpinner.setAdapter(styleAdapter);
+        layout.addView(styleSpinner);
+
         new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                .setTitle(team.teamName)
-                .setMessage("Captain: " + team.captainName +
-                        "\nShort Name: " + (team.shortName != null ? team.shortName : "-") +
-                        "\nMatches: " + team.totalMatches +
-                        "\nWins: " + team.wins +
-                        "\nLosses: " + team.losses)
-                .setPositiveButton("OK", null)
+                .setTitle("Add Player to " + team.teamName)
+                .setView(layout)
+                .setPositiveButton("Add", (dialog, which) -> {
+                    String pName = nameInput.getText().toString().trim();
+                    if (pName.isEmpty()) {
+                        Toast.makeText(getContext(), "Player name is required", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    String role = roles[roleSpinner.getSelectedItemPosition()];
+                    String style = styles[styleSpinner.getSelectedItemPosition()];
+                    int jersey = 0;
+                    try {
+                        String jStr = jerseyInput.getText().toString().trim();
+                        if (!jStr.isEmpty()) jersey = Integer.parseInt(jStr);
+                    } catch (NumberFormatException ignored) {}
+
+                    com.cricket.scorer.models.Player newPlayer =
+                            new com.cricket.scorer.models.Player(team.id, pName, role, jersey, style);
+
+                    new Thread(() -> {
+                        com.cricket.scorer.database.CricketScorerDatabase db =
+                                com.cricket.scorer.database.CricketScorerDatabase.getDatabase(requireContext());
+                        db.playerDao().insertPlayer(newPlayer);
+                        if (getActivity() != null) {
+                            requireActivity().runOnUiThread(() ->
+                                    Toast.makeText(getContext(), pName + " added to " + team.teamName, Toast.LENGTH_SHORT).show());
+                        }
+                    }).start();
+                })
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 

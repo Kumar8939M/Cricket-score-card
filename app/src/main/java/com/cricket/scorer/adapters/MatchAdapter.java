@@ -43,21 +43,61 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
     @Override
     public void onBindViewHolder(@NonNull MatchViewHolder holder, int position) {
         Match match = matches.get(position);
-        holder.team1TextView.setText(match.team1Name);
-        holder.team2TextView.setText(match.team2Name);
-        holder.matchTypeTextView.setText(match.matchType);
+        holder.team1TextView.setText(match.team1Name != null ? match.team1Name : "Team 1");
+        holder.team2TextView.setText(match.team2Name != null ? match.team2Name : "Team 2");
+        
+        String formatText = match.matchType != null ? match.matchType : "Match";
+        if (match.customOvers > 0) {
+            formatText += " • " + match.customOvers + " Overs";
+        }
+        holder.matchTypeTextView.setText(formatText);
         holder.dateTextView.setText(DateTimeUtils.formatDate(match.matchDate));
-        holder.statusTextView.setText(match.status);
-        holder.itemView.setOnClickListener(v -> listener.onMatchClick(match));
+        
+        String venue = match.groundName != null && !match.groundName.isEmpty() ? match.groundName : match.location;
+        if (venue != null && !venue.isEmpty()) {
+            holder.venueTextView.setText("📍 " + venue);
+            holder.venueTextView.setVisibility(View.VISIBLE);
+        } else {
+            holder.venueTextView.setVisibility(View.GONE);
+        }
+
+        if ("Live".equalsIgnoreCase(match.status)) {
+            holder.statusTextView.setText("🔴 LIVE");
+            holder.statusTextView.setBackgroundResource(R.drawable.bg_pill_red);
+            holder.statusTextView.setTextColor(holder.itemView.getContext().getResources().getColor(R.color.red_600));
+            holder.btnViewMatch.setText("Score Match ⚡");
+        } else if ("Completed".equalsIgnoreCase(match.status)) {
+            holder.statusTextView.setText("✅ COMPLETED");
+            holder.statusTextView.setBackgroundResource(R.drawable.bg_pill_green);
+            holder.statusTextView.setTextColor(holder.itemView.getContext().getResources().getColor(R.color.green_600));
+            holder.btnViewMatch.setText("Scorecard 📊");
+        } else {
+            holder.statusTextView.setText(match.status != null ? match.status : "Upcoming");
+            holder.statusTextView.setBackgroundResource(R.drawable.bg_pill_gray);
+            holder.statusTextView.setTextColor(holder.itemView.getContext().getResources().getColor(R.color.gray_600));
+            holder.btnViewMatch.setText("View Details");
+        }
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onMatchClick(match);
+        });
+
+        holder.btnViewMatch.setOnClickListener(v -> {
+            if (listener != null) listener.onMatchClick(match);
+        });
+
+        holder.btnDeleteMatch.setOnClickListener(v -> {
+            if (listener != null) listener.onDeleteMatch(match);
+        });
     }
 
     @Override
     public int getItemCount() {
-        return matches.size();
+        return matches != null ? matches.size() : 0;
     }
 
     public void setMatches(List<Match> matches) {
-        this.matches = matches;
+        this.matches = matches != null ? matches : new ArrayList<>();
         notifyDataSetChanged();
     }
 
@@ -66,7 +106,10 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
         TextView team2TextView;
         TextView matchTypeTextView;
         TextView dateTextView;
+        TextView venueTextView;
         TextView statusTextView;
+        android.widget.ImageButton btnDeleteMatch;
+        android.widget.Button btnViewMatch;
 
         public MatchViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -74,7 +117,10 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
             team2TextView = itemView.findViewById(R.id.team2TextView);
             matchTypeTextView = itemView.findViewById(R.id.matchTypeTextView);
             dateTextView = itemView.findViewById(R.id.dateTextView);
+            venueTextView = itemView.findViewById(R.id.venueTextView);
             statusTextView = itemView.findViewById(R.id.statusTextView);
+            btnDeleteMatch = itemView.findViewById(R.id.btnDeleteMatch);
+            btnViewMatch = itemView.findViewById(R.id.btnViewMatch);
         }
     }
 }

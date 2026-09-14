@@ -143,14 +143,35 @@ public class MatchRepository {
     }
 
     public void deleteMatch(int matchId) {
-        // Delete from local DB
+        // Cascade delete from local DB
         new Thread(() -> {
-            Match match = database.matchDao().getMatchById(matchId);
-            if (match != null) {
-                database.matchDao().deleteMatch(match);
+            try {
+                database.ballDao().deleteBallsByMatch(matchId);
+                database.battingScorecardDao().deleteScorecardsByMatch(matchId);
+                database.bowlingScorecardDao().deleteScorecardsByMatch(matchId);
+                database.inningDao().deleteInningsByMatch(matchId);
+                database.matchDao().deleteMatchById(matchId);
+
+                // Instantly refresh local live and completed matches
+                fetchLiveMatches();
+                fetchCompletedMatches();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         }).start();
         // Delete from Firestore cloud
         firestoreSync.deleteMatchFromCloud(matchId);
+    }
+
+    public void endMatch(int matchId) {
+        new Thread(() -> {
+            try {
+                database.matchDao().endMatch(matchId);
+                fetchLiveMatches();
+                fetchCompletedMatches();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).start();
     }
 }

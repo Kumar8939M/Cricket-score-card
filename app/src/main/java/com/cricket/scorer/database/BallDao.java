@@ -38,4 +38,7 @@ public interface BallDao {
 
     @Query("SELECT COUNT(*) FROM balls WHERE inningId = :inningId AND isWicket = 1")
     int getWicketCount(int inningId);
+
+    @Query("DELETE FROM balls WHERE inningId IN (SELECT id FROM innings WHERE matchId = :matchId)")
+    void deleteBallsByMatch(int matchId);
 }

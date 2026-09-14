@@ -92,11 +92,28 @@ public class MyMatchesFragment extends Fragment implements MatchAdapter.OnMatchC
     private void switchToAllMatches() {
         isShowingMyMatches = false;
         updateButtonStates();
+        renderMatches(matchViewModel.getLiveMatches().getValue(), "No live matches available");
     }
 
     private void switchToMyMatches() {
         isShowingMyMatches = true;
         updateButtonStates();
+        renderMatches(matchViewModel.getUserMatches().getValue(), "You haven't created any matches yet");
+    }
+
+    private void renderMatches(java.util.List<Match> matches, String emptyText) {
+        if (matches != null && !matches.isEmpty()) {
+            matchAdapter.setMatches(matches);
+            matchesRecyclerView.setVisibility(View.VISIBLE);
+            emptyView.setVisibility(View.GONE);
+            progressBar.setVisibility(View.GONE);
+        } else {
+            matchAdapter.setMatches(null);
+            emptyView.setText(emptyText);
+            emptyView.setVisibility(View.VISIBLE);
+            matchesRecyclerView.setVisibility(View.GONE);
+            progressBar.setVisibility(View.GONE);
+        }
     }
 
     private void updateButtonStates() {
@@ -130,35 +147,15 @@ public class MyMatchesFragment extends Fragment implements MatchAdapter.OnMatchC
     private void observeViewModel() {
         // Observe user matches
         matchViewModel.getUserMatches().observe(getViewLifecycleOwner(), matches -> {
-            if (isShowingMyMatches && matches != null) {
-                if (!matches.isEmpty()) {
-                    matchAdapter.setMatches(matches);
-                    matchesRecyclerView.setVisibility(View.VISIBLE);
-                    emptyView.setVisibility(View.GONE);
-                    progressBar.setVisibility(View.GONE);
-                } else {
-                    emptyView.setText("You haven't created any matches yet");
-                    emptyView.setVisibility(View.VISIBLE);
-                    matchesRecyclerView.setVisibility(View.GONE);
-                    progressBar.setVisibility(View.GONE);
-                }
+            if (isShowingMyMatches) {
+                renderMatches(matches, "You haven't created any matches yet");
             }
         });
 
         // Observe live matches
         matchViewModel.getLiveMatches().observe(getViewLifecycleOwner(), matches -> {
-            if (!isShowingMyMatches && matches != null) {
-                if (!matches.isEmpty()) {
-                    matchAdapter.setMatches(matches);
-                    matchesRecyclerView.setVisibility(View.VISIBLE);
-                    emptyView.setVisibility(View.GONE);
-                    progressBar.setVisibility(View.GONE);
-                } else {
-                    emptyView.setText("No live matches available");
-                    emptyView.setVisibility(View.VISIBLE);
-                    matchesRecyclerView.setVisibility(View.GONE);
-                    progressBar.setVisibility(View.GONE);
-                }
+            if (!isShowingMyMatches) {
+                renderMatches(matches, "No live matches available");
             }
         });
 
@@ -204,7 +201,15 @@ public class MyMatchesFragment extends Fragment implements MatchAdapter.OnMatchC
 
     @Override
     public void onDeleteMatch(Match match) {
-        matchViewModel.deleteMatch(match.id);
-        Toast.makeText(getContext(), "Match deleted", Toast.LENGTH_SHORT).show();
+        if (getContext() == null) return;
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Delete Match?")
+                .setMessage("Are you sure you want to delete \"" + match.team1Name + " vs " + match.team2Name + "\"?\n\nThis will permanently delete all balls and scorecard records.")
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    matchViewModel.deleteMatch(match.id);
+                    Toast.makeText(getContext(), "Match deleted", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }
