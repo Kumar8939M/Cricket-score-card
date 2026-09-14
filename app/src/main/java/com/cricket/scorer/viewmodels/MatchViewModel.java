@@ -92,6 +92,10 @@ public class MatchViewModel extends AndroidViewModel {
         repository.deleteMatch(matchId);
     }
 
+    public void endMatch(int matchId) {
+        repository.endMatch(matchId);
+    }
+
     public LiveData<Match> getMatchById(int matchId) {
         final MutableLiveData<Match> matchData = new MutableLiveData<>();
         new Thread(() -> {

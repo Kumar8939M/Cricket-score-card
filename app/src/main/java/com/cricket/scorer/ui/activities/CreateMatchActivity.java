@@ -63,6 +63,43 @@ public class CreateMatchActivity extends AppCompatActivity {
         batTeam2 = findViewById(R.id.batTeam2);
         startMatchButton = findViewById(R.id.startMatchButton);
         backButton = findViewById(R.id.backButton);
+
+        View btnSelectTeam1 = findViewById(R.id.btnSelectTeam1);
+        View btnSelectTeam2 = findViewById(R.id.btnSelectTeam2);
+        if (btnSelectTeam1 != null) {
+            btnSelectTeam1.setOnClickListener(v -> pickSavedTeam(true));
+        }
+        if (btnSelectTeam2 != null) {
+            btnSelectTeam2.setOnClickListener(v -> pickSavedTeam(false));
+        }
+    }
+
+    private void pickSavedTeam(boolean isTeam1) {
+        new Thread(() -> {
+            java.util.List<com.cricket.scorer.models.Team> teams =
+                    CricketScorerDatabase.getDatabase(getApplicationContext()).teamDao().getAllTeams();
+            runOnUiThread(() -> {
+                if (teams == null || teams.isEmpty()) {
+                    Toast.makeText(this, "No saved teams found. You can type any name.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                String[] names = new String[teams.size()];
+                for (int i = 0; i < teams.size(); i++) {
+                    names[i] = teams.get(i).teamName;
+                }
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("Select " + (isTeam1 ? "Team 1" : "Team 2"))
+                        .setItems(names, (dialog, which) -> {
+                            if (isTeam1) {
+                                team1NameEditText.setText(names[which]);
+                            } else {
+                                team2NameEditText.setText(names[which]);
+                            }
+                            updateRadioLabels();
+                        })
+                        .show();
+            });
+        }).start();
     }
 
     private void setupListeners() {

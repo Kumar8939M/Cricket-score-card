@@ -32,4 +32,13 @@ public interface BattingScorecardDao {
 
     @Query("SELECT * FROM batting_scorecards WHERE playerId = :playerId ORDER BY matchId DESC")
     List<BattingScorecard> getPlayerBattingStats(int playerId);
+
+    @Query("DELETE FROM batting_scorecards WHERE inningId = :inningId")
+    void deleteByInning(int inningId);
+
+    @Query("DELETE FROM batting_scorecards WHERE matchId = :matchId")
+    void deleteScorecardsByMatch(int matchId);
+
+    @Query("SELECT * FROM batting_scorecards")
+    List<BattingScorecard> getAllBattingScorecards();
 }

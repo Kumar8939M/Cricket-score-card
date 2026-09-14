@@ -42,4 +42,10 @@ public interface MatchDao {
 
     @Query("SELECT * FROM matches WHERE userId = :userId ORDER BY matchDate DESC")
     List<Match> getUserMatches(String userId);
+
+    @Query("DELETE FROM matches WHERE id = :matchId")
+    void deleteMatchById(int matchId);
+
+    @Query("UPDATE matches SET status = 'Completed', isLive = 0, isCompleted = 1 WHERE id = :matchId")
+    void endMatch(int matchId);
 }

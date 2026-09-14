@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="4dp">
+
+    <!-- Bowler Name -->
+    <TextView
+        android:id="@+id/bowlerName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:text="Bowler Name"
+        android:textColor="@color/gray_900"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <!-- Overs -->
+    <TextView
+        android:id="@+id/oversText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0.0"
+        android:textColor="@color/gray_900"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <!-- Maidens -->
+    <TextView
+        android:id="@+id/maidensText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+    <!-- Runs Conceded -->
+    <TextView
+        android:id="@+id/runsConcededText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+    <!-- Wickets -->
+    <TextView
+        android:id="@+id/wicketsText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="0"
+        android:textColor="@color/indigo_600"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <!-- Economy -->
+    <TextView
+        android:id="@+id/economyText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:text="0.0"
+        android:textColor="@color/gray_700"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+</LinearLayout>

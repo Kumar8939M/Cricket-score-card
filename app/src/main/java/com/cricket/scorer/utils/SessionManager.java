@@ -114,4 +114,28 @@ public class SessionManager {
         editor.putString(KEY_PHONE, phone);
         editor.apply();
     }
+
+    public void setNotificationsEnabled(boolean enabled) {
+        sharedPreferences.edit().putBoolean("pref_notifications", enabled).apply();
+    }
+
+    public boolean isNotificationsEnabled() {
+        return sharedPreferences.getBoolean("pref_notifications", true);
+    }
+
+    public void setSoundEnabled(boolean enabled) {
+        sharedPreferences.edit().putBoolean("pref_sound", enabled).apply();
+    }
+
+    public boolean isSoundEnabled() {
+        return sharedPreferences.getBoolean("pref_sound", true);
+    }
+
+    public void setVibrationEnabled(boolean enabled) {
+        sharedPreferences.edit().putBoolean("pref_vibration", enabled).apply();
+    }
+
+    public boolean isVibrationEnabled() {
+        return sharedPreferences.getBoolean("pref_vibration", true);
+    }
 }
